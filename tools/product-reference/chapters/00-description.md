@@ -1,12 +1,13 @@
 ## **Description**
 
-The DevLab I2C D-Pad Module (MPN **UE0173**) is an I2C directional input module in the UNIT Electronics DevLab family. The product-specific board views and any released drawings are collected under `hardware/`.
+The DevLab I2C D-Pad Module (MPN **UE0173**) provides four directional buttons. The individual switch signals are available at the castellated contacts, and the onboard controller exposes a debounced button mask over I2C.
 
 ### **Applications**
 
-- Directional input in an I2C-based prototype.
-- Evaluation of the module with a compatible host controller.
+Directional controls, menu navigation, and four-button input for an embedded system.
 
-### **Available Documentation**
+### **Hardware Features**
 
-A product-specific schematic was not present in the selected source package. See Chapter 8 for the available source files. Confirm the electrical interface against the product-specific pinout or schematic before connecting the board.
+- PY32F003 controller and onboard power indicator.
+- Two Qwiic connectors on a shared bus and direct contacts for the four switch signals.
+- Released pinouts, schematic, dimension drawing, and mechanical model.

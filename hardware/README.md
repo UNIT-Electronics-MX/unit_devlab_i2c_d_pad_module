@@ -1,74 +1,23 @@
 # DevLab I2C D-Pad Module Hardware
 
-## Hardware Scope
+The **UE0173** provides four directional buttons. The individual switch signals are available at the castellated contacts, and the onboard controller exposes a debounced button mask over I2C.
 
-This page records the available hardware files for **DevLab I2C D-Pad Module**. Values not supported by a product-specific drawing or schematic remain unspecified.
+## Connections
 
-| Field | Value |
+J1 and J5 are Qwiic connections on the shared I2C bus. The S1–S4 and GND castellated contacts expose direct switch states. The opposite row carries RST, SCL, SDA, VSYS, and GND. The castellated SDA and SCL pads require their respective solder links to be closed. The separate `LED ON` link controls the power indicator.
+
+[English pinout](./unit_pinout_v_1_2_0_ue0173_i2c_d-pad_module_en.pdf) · [Spanish pinout](./unit_pinout_v_1_2_0_ue0173_i2c_d-pad_module_es.pdf) · [Electrical schematic](./unit_sch_v_1_0_0_ue0173_i2c_d-pad_module.pdf)
+
+## Board Views
+
+| Top | Bottom |
 |---|---|
-| MPN | UE0173 |
+| ![UE0173 top](resources/unit_top_v_1_2_0_ue0173_i2c_d_pad_module_3d.png) | ![UE0173 bottom](resources/unit_btm_v_1_2_0_ue0173_i2c_d_pad_module_3d.png) |
 
-## Power Tree
+[Topology](resources/unit_topology_v_1_2_0_ue0173_i2c_d-pad_module.png) · [Dimension drawing](./unit_dimensions_v_1_2_0_ue0173_i2c_d-pad_module.pdf) · [STEP model](mechanics/unit_3d_v_1_2_0_ue0173_i2c_d-pad_module.step)
 
-A dedicated board-level power-tree drawing is not included in the available product-specific files.
+## Product Reference
 
-## Block Diagram
-
-A dedicated functional block diagram is not included in the available product-specific files.
-
-## Naming Rules
-
-- Product name: **DevLab I2C D-Pad Module**.
-- Product family: **UNIT DevLab ecosystem**.
-- Existing source filenames retain their published names and revisions.
-- Generated Product Reference: `unit_product_reference_v_1_1_0_ue0173_devlab_i2c_d_pad_module.pdf`.
-
-## Hardware
-
-![DevLab I2C D-Pad Module top view](resources/unit_top_v_1_2_0_ue0173_i2c_d_pad_module_3d.png)
-
-![DevLab I2C D-Pad Module bottom view](resources/unit_btm_v_1_2_0_ue0173_i2c_d_pad_module_3d.png)
-
-### Schematic
-
-[UE0164 Rev 1.0.0 schematic](./unit_sch_v_1_0_0_ue0173_i2c_d-pad_module.pdf)
-
-## Pinout
-
-- [English pinout](./unit_pinout_v_1_2_0_ue0173_i2c_d-pad_module_en.pdf)
-- [Spanish pinout](./unit_pinout_v_1_2_0_ue0173_i2c_d-pad_module_es.pdf)
-
-## Dimensions
-
-- [Board dimensions preview](./resources/unit_dimensions_v_1_2_0_ue0173_i2c_d-pad_module.png)
-- [Board dimensions PDF](./unit_dimensions_v_1_2_0_ue0173_i2c_d-pad_module.pdf)
-- [STEP model](./mechanics/unit_3d_v_1_2_0_ue0173_i2c_d-pad_module.step)
-
-Use the supplied drawings for layout. Confirm electrical limits, connector
-orientation, and mechanical tolerances against product-specific sources before
-using the board in a final assembly.
-
-## Topology
-
-- [Board topology](./resources/unit_topology_v_1_2_0_ue0173_i2c_d-pad_module.png)
-
-
-## Pin & Connector Layout
-
-A verified product-specific connector map is not included in the available source package. Do not infer electrical pin assignments from the board renders.
-
-## Functional Description
-
-The DevLab I2C D-Pad Module is an I2C directional input module in the UNIT Electronics DevLab family.
-
-## Applications
-
-- Directional input for menus and user interfaces.
-- Four-button control in embedded prototypes.
-- I2C input experiments with a host microcontroller.
-
-## References
-
-- [Product Reference](../docs/hardware/unit_product_reference_v_1_1_0_ue0173_devlab_i2c_d_pad_module.pdf)
-- [Product Reference source](../tools/product-reference/README.md)
-- [Electrical schematic](unit_sch_v_1_0_0_ue0173_i2c_d-pad_module.pdf)
+- [Functional overview](../tools/product-reference/chapters/03-functional-overview.md)
+- [Board operation](../tools/product-reference/chapters/05-board-operation.md)
+- [Manual source and build instructions](../tools/product-reference/README.md)

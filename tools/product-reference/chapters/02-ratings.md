@@ -1,11 +1,9 @@
 ## **2 Ratings**
 
-The selected UE0173 source package does not establish a complete set of electrical ratings in this reference. Do not use values from another DevLab module as substitutes.
+### **2.1 Electrical Interface**
 
-### **2.1 Electrical Limits** {.section-page}
+The schematic shows the four switch nets pulled down through RN1, with individual capacitors to ground. Pressing a switch connects its net to VSYS. The two Qwiic connectors share power, ground, SDA, and SCL.
 
-Supply range, I/O voltage limits, and current consumption require confirmation from the product-specific schematic and component data before integration.
+### **2.2 Integration Limits**
 
-### **2.2 Interface Characteristics**
-
-Confirm the I2C address, bus speed, pull-up arrangement, and connector orientation with the released UE0173 pinout or firmware documentation. An I2C scan only identifies responding addresses; it does not verify the device protocol.
+Use a common ground and verify that the host logic levels and board supply are compatible before applying power. The released board files do not specify a complete module-level supply range, maximum I/O voltage, or current consumption.

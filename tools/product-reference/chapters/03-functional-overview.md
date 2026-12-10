@@ -1,7 +1,26 @@
 ## **3 Functional Overview**
 
-The DevLab I2C D-Pad Module provides directional input for an I2C-based system. The supplied board views identify the physical module, while the product-specific schematic and firmware documentation are needed to establish its internal signal path and command set.
+### **3.1 Functional Block Diagram**
 
-### **3.1 Integration Boundary** {.section-page}
 
-Use the available UE0173 pinout, schematic, and firmware release to determine power, connector mapping, address, and commands. Until these are confirmed, treat the generic I2C scanner in `software/` as a bus diagnostic only.
+```text
+Direction buttons -> switch nets --+-> direct contacts
+                                   +-> PY32F003 -> DDP over Qwiic
+```
+
+| Direction | Logical signal | MCU input | DDP bit |
+|---|---|---|---|
+| Up | S1 | PA0 | 0 |
+| Right | S2 | PA1 | 1 |
+| Down | S3 | PA2 | 2 |
+| Left | S4 | PB5 | 3 |
+
+### **3.2 Direct and I2C Readout**
+
+Each switch net is pulled low when released and driven toward VSYS when pressed. The direct contacts expose the electrical levels. The DDP library reads the controller's debounced states as a bitmask, where a set bit indicates a press. Multiple pressed directions can be represented in the same sample.
+
+| Identity | Value |
+|---|---|
+| Factory 7-bit I2C address | `0x27` |
+| DDP device ID | `0x0107` |
+| Arduino library | [DevLab_DPad](https://github.com/UNIT-Electronics-MX/unit_devlab_dpad_library) |

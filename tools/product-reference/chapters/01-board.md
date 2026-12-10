@@ -1,17 +1,20 @@
 ## **1 The Board**
 
-### **1.1 Board Identification** {.section-page}
+### **1.1 Board Identification**
 
-| Item | Identification |
+| Item | Value |
 |---|---|
 | Product | DevLab I2C D-Pad Module |
-| Manufacturer Part Number (MPN) | UE0173 |
-| Function | Directional input |
+| MPN | UE0173 |
+| Controller | PY32F003L24D6TR |
+| User interface | Four momentary directional switches |
 
-### **1.2 Board Views** {.section-page}
+### **1.2 Board Topology**
 
-The following views come from the selected UE0173 source package. They show component placement and board orientation; use a dimensioned drawing for mechanical tolerances.
+![UE0173 board topology and reference designators.](../assets/board-topology.png){width=6.2in}
 
-![DevLab I2C D-Pad Module top view.](../../../hardware/resources/unit_top_v_1_2_0_ue0173_i2c_d_pad_module_3d.png){width=4.5in}
+### **1.3 Board Views** {.page-break}
 
-![DevLab I2C D-Pad Module bottom view.](../../../hardware/resources/unit_btm_v_1_2_0_ue0173_i2c_d_pad_module_3d.png){width=4.5in}
+![UE0173 top view.](../assets/board-top.png){width=4.25in}
+
+![UE0173 bottom view.](../assets/board-bottom.png){width=4.25in}
