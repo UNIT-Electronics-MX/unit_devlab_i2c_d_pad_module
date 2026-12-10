@@ -34,17 +34,6 @@ The DevLab I2C D-Pad Module is an I2C directional input module in the UNIT Elect
 - Four-button control in embedded prototypes.
 - I2C input experiments with a host microcontroller.
 
-## Resources
-
-- [Schematic diagram](hardware/unit_sch_v_1_0_0_ue0173_i2c_d-pad_module.pdf)
-- [Hardware files and board views](hardware/README.md)
-- [Product reference source](tools/product-reference/README.md)
-- [Generic I2C scanner examples](software/README.md)
-- [Controller firmware repository](https://github.com/UNIT-Electronics-Labs/unit_firmware_i2c_d_pad_module)
-- [Arduino support library](https://github.com/UNIT-Electronics-MX/unit_devlab_dpad_library)
-
-The [UE0173 Rev 1.0.0 schematic](hardware/unit_sch_v_1_0_0_ue0173_i2c_d-pad_module.pdf) is available. Confirm it matches the physical board before using its signal or power connections.
-
 ## 📝 License
 
 All hardware and documentation in this project are licensed under the **MIT License**.
