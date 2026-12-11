@@ -247,3 +247,16 @@ A useful issue report records the raw mask and the physical direction pressed be
 | Application policy | How combinations, held states, and read errors are handled. |
 
 Attach a board orientation photo when direction labels are ambiguous. The pinout and mask table in this chapter let support compare the electrical and software observations.
+
+### **3.8 Direction Changes Between Samples**
+
+A diagonal gesture can pass through a single direction before the second contact closes. Conversely, a brief intermediate state can occur entirely between I2C polls. Define which transitions the host should publish and evaluate the policy with timestamped masks.
+
+| Observed Sequence | Host Decision | Verification |
+| --- | --- | --- |
+| Neutral, Up, Up + Right | Decide whether to publish Up immediately or wait briefly for a combination. | Repeat the gesture at several speeds and compare navigation events. |
+| Up + Right, Right | Update the active direction and apply the repeat delay for the new direction if repeat is enabled. | Check that an Up repeat does not survive the transition. |
+| Up, failed read, Right | Treat Right as the first confirmed state after the gap. | Check that the event log distinguishes observed states from inferred transitions. |
+| Neutral before and after a short tap | The two snapshots contain no evidence of the tap. | Compare the poll interval with a contact trace to determine whether polling can capture the required gesture. |
+
+When a gesture produces extra navigation events, log the raw mask, the time of each successful read, and the decoded action. This identifies whether the extra action came from a real intermediate state or from the host policy.
