@@ -108,6 +108,8 @@ The library returns a bitmask of debounced states. Read all four directions from
 
 The mask describes electrically accepted switch states. It does not choose a direction when more than one bit is set. Document how the application interprets combinations.
 
+The firmware profile also accepts `0x40` for the same one-byte snapshot as `0x80`. Bits 0–3 represent S1–S4 and bits 4–7 are zero. The documented debounce profile samples every 5 ms and requires four stable samples. In a command status response, bits 4–7 can instead carry the live button mask. Decode command status with `response & 0x0F`; decode a snapshot using the low four bits as the button mask.
+
 #### **3.5.2 State Snapshots and Edge Detection**
 
 Use readButtons() for a debounced snapshot. Use update() followed by wasPressed() or wasReleased() if the application needs transitions between valid snapshots.
