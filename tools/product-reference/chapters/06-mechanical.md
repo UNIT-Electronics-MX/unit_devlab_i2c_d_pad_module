@@ -13,4 +13,4 @@
 
 ### **6.2 Mounting and Clearances**
 
-Allow space for switch travel, cable insertion, and access to the castellated contacts. Use the STEP model for enclosure layout and verify clearances against the assembled board.
+The enclosure accommodates full switch travel, cable insertion and access to the castellated contacts.

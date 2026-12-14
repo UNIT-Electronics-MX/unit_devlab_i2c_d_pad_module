@@ -2,7 +2,6 @@
 
 ### **3.1 Functional Block Diagram**
 
-
 ```text
 Direction buttons -> switch nets --+-> direct contacts
                                    +-> PY32F003 -> DDP over Qwiic
@@ -36,7 +35,7 @@ The four switches are separate digital inputs. A direction is identified by its 
 | Down | S3 | 0x04 | Probe S3 while pressing the bottom button. |
 | Left | S4 | 0x08 | Probe S4 while pressing the left button. |
 
-Use the logical labels in Section 4 to locate the contacts. When the board is mounted behind a panel or viewed from the underside, verify direction using the intended user-facing orientation.
+The direction labels refer to the user-facing side of the board. Chapter 4 identifies the corresponding contacts.
 
 #### **3.3.1 Signal Behavior at the Direct Contacts**
 
@@ -49,7 +48,7 @@ RN1 pulls the switch nets toward ground while they are released. The switch conn
 | Transition | The logic level changes through the node capacitance and switch transition | A direct GPIO application must decide how it qualifies the transition. |
 | Two switches pressed | Two independent nets high | Both directions may be asserted. |
 
-Use high-impedance inputs and compatible I/O thresholds. A direct GPIO program can apply its own debounce policy after confirming each steady-state electrical level.
+The switch signals require high-impedance inputs with compatible thresholds. Direct GPIO acquisition can include software debounce.
 
 #### **3.3.2 Direct GPIO Harness**
 
@@ -62,7 +61,7 @@ The switch contact row carries S1 through S4 and a common ground. Each signal ca
 | VSYS | One compatible supply for the board | Check for a second power source on an attached Qwiic cable. |
 | Unused signal contacts | Leave unused inputs disconnected | Ensure no adjacent solder bridge shorts the contacts. |
 
-Do not configure the host pins as outputs: a pressed switch can connect the node toward VSYS. If the host has internal bias enabled, verify that it does not interfere with the onboard resistor network.
+The host pins must remain inputs because a press connects the signal toward VSYS. Internal bias can change the idle voltage.
 
 ### **3.4 I2C Connections and Device Identity**
 
@@ -90,7 +89,7 @@ An I2C address selects a responder on the bus. DDP identity tells the applicatio
 | Successful dpad.begin() | The library initialized the bus and verified the expected device | Read the first button state. |
 | Wrong or missing identity | Address alone did not identify a D-Pad | Isolate the module and check firmware and conflicts. |
 
-Pass a 7-bit address to the library. If a module was reconfigured, construct the object with its current address before starting the identity check.
+The host uses the active 7-bit address. A stored address takes precedence over the factory address.
 
 ### **3.5 Button Masks, Polling, and Application Behavior**
 
@@ -112,7 +111,7 @@ The firmware profile also accepts `0x40` for the same one-byte snapshot as `0x80
 
 #### **3.5.2 State Snapshots and Edge Detection**
 
-Use readButtons() for a debounced snapshot. Use update() followed by wasPressed() or wasReleased() if the application needs transitions between valid snapshots.
+The readButtons() function returns a debounced snapshot. After update(), wasPressed() and wasReleased() identify transitions between valid snapshots.
 
 | Previous mask | Current mask | Edges observed |
 | --- | --- | --- |
@@ -121,11 +120,11 @@ Use readButtons() for a debounced snapshot. Use update() followed by wasPressed(
 | 0x03 | 0x02 | Up released while right remains active. |
 | 0x02 | 0x00 | Right released. |
 
-Read the edge helpers after a successful update and before the next update changes the comparison. A very short press and release between polls may be absent from both snapshots.
+Edge information remains valid until the next successful update. An entire press and release can occur between polls.
 
 #### **3.5.3 Selecting a Polling Interval**
 
-Choose the host polling interval from the application’s expected input duration and acceptable response delay. Firmware debounce, I2C transaction time, and the host scheduling interval all affect when the state becomes visible.
+The shortest intended press and the maximum acceptable delay determine the polling interval.
 
 | Use case | What to observe | Adjustment to test |
 | --- | --- | --- |
@@ -134,7 +133,7 @@ Choose the host polling interval from the application’s expected input duratio
 | Held direction | Single press edge followed by persistent state | Use explicit repeat timing if the application needs repeats. |
 | Busy shared bus | Periods between successful updates | Measure under representative sensor and display traffic. |
 
-Measure the longest interval between valid snapshots, not just the nominal delay in the loop. An I2C failure or another transaction can make the real interval longer.
+The longest interval between valid snapshots determines whether a brief input can be missed.
 
 #### **3.5.4 Direction Combinations and Navigation Policy**
 
@@ -147,7 +146,7 @@ The hardware exposes four independent inputs. The application can preserve simul
 | Left then right overlap | Use the latest edge only if the application records edge ordering | Verify behavior when both are observed in one sample. |
 | All directions released | Return to neutral | Movement or selection repeat stops. |
 
-Test the policy against the mask itself. Do not rely on the order in which the application checks individual bits unless that order is part of the intended priority.
+The complete mask determines the action for simultaneous inputs independently of the order in which the application reads the bits.
 
 #### **3.5.5 Held Input and Auto-Repeat**
 
@@ -158,10 +157,10 @@ The debounced state can stay asserted for as long as the button is held. An edge
 | Idle | No direction bit set | Clear any repeat schedule. |
 | First press | A new direction edge appears | Emit one action and schedule a repeat only if desired. |
 | Held | The relevant bit remains set | Use an elapsed-time deadline to trigger the next repeat. |
-| Released | The bit clears | Cancel its pending repeats. |
+| Released | The bit clears | The repeat timer stops. |
 | Read failure | No new valid mask | Apply the application’s retry or neutralization policy. |
 
-Keep repeat state separate for directions the application can act on independently. This avoids accidental repeats when one direction changes while another remains held.
+Independent repeat timers allow one held direction to continue while a second direction changes.
 
 ### **3.6 Read Recovery and Address Commissioning**
 
@@ -206,11 +205,11 @@ Two readout paths can observe the same physical switch. A direct measurement obs
 | Stays flat | Bit changes normally | Check the probe location, ground, and harness. |
 | Short transition appears | No sampled edge | Compare debounce and the interval between successful polls. |
 
-Record which physical button was pressed and which logical net was measured. This avoids confusion when the PCB is turned over or installed at a different angle.
+The correspondence between physical direction and switch net depends on board orientation.
 
 #### **3.7.2 Four-Direction Bench Test**
 
-Run one direction at a time before testing combinations. Start each case with all buttons released, hold the selected direction long enough to observe a valid sample, then confirm the mask returns to zero.
+The single-direction test begins and ends with all buttons released. Combination tests follow the same pattern.
 
 | Case | Expected while held | Expected after release |
 | --- | --- | --- |
@@ -224,7 +223,7 @@ If each single-direction test passes but a combination fails, capture the raw ma
 
 #### **3.7.3 Panel Mount and Input Consistency**
 
-After the electrical tests, install the D-Pad in the final panel and repeat them. Mechanical fit affects button travel and can cause an unintended held input.
+The same electrical tests apply to the installed panel. Mechanical fit affects button travel and can cause an unintended held input.
 
 | Check | What to observe | Why it matters |
 | --- | --- | --- |
@@ -235,7 +234,7 @@ After the electrical tests, install the D-Pad in the final panel and repeat them
 
 If the result changes after mounting, retest the module free of the panel before altering software. Section 6 contains the drawing and hole dimensions.
 
-#### **3.7.4 Support Capture and Handoff**
+#### **3.7.4 Diagnostic Measurements**
 
 A useful issue report records the raw mask and the physical direction pressed before describing the application result.
 
@@ -248,7 +247,7 @@ A useful issue report records the raw mask and the physical direction pressed be
 | Direct check | Corresponding S1–S4 voltage if measured. |
 | Application policy | How combinations, held states, and read errors are handled. |
 
-Attach a board orientation photo when direction labels are ambiguous. The pinout and mask table in this chapter let support compare the electrical and software observations.
+The orientation of the user-facing side establishes the reference for direction labels.
 
 ### **3.8 Direction Changes Between Samples**
 

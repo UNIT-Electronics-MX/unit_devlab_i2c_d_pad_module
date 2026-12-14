@@ -1,6 +1,6 @@
 ## **4 Connectors and Pinouts**
 
-### **4.1 Released Pinout**
+### **4.1 Board Pinout**
 
 ![UE0173 English pinout, showing both sides and connector labels.](../assets/board-pinout.png){width=5.4in}
 
@@ -15,4 +15,4 @@ J1 and J5 are Qwiic connections on the shared I2C bus. The S1–S4 and GND caste
 | 3 | SDA |
 | 4 | SCL |
 
-Disconnect power before changing solder links. The English and Spanish source PDFs are listed in Section 8.
+Solder-link changes require the power supply to be disconnected.

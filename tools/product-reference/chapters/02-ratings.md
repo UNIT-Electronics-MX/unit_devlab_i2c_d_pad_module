@@ -1,7 +1,5 @@
 ## **2 Ratings**
 
-The electrical characteristics below come from the module schematic, the PY32F003L24D6TR component datasheet, and the reviewed firmware profile. See Chapter 8 for the source references.
-
 ### **2.1 Board Supply and Signal Levels**
 
 | Board parameter | Schematic implementation |
@@ -11,7 +9,7 @@ The electrical characteristics below come from the module schematic, the PY32F00
 | Switch inputs | RN1 uses 10 kΩ pull-downs. The four switch nets each have a 100 nF capacitor to ground. |
 | Active level | A pressed switch drives its net toward `VSYS`. Use the castellated switch contacts with host inputs. |
 
-Check the effective pull-ups on the host and the rest of the shared bus, then measure rise time at the intended clock. The `SDA` and `SCL` solder links enable the castellated I2C contacts. The two Qwiic connectors are already wired to the bus.
+The combined pull-ups and wiring capacitance determine the rise time on the shared bus.
 
 ### **2.2 PY32F003 Controller Characteristics**
 
@@ -39,8 +37,8 @@ The supply and temperature limits above apply to the controller. The schematic, 
 
 Debounce timing describes the firmware's sample policy. The time to observe a press at the host also depends on the phase of the sample loop, bus traffic, and host polling.
 
-### **2.4 Arduino Host Interface and Module Limits**
+### **2.4 Host Interface and Module Limits**
 
-The common DevLab Arduino stack uses `DevLabDDP` for device identity, capabilities, and command encoding, and `DevLab_Interface` for the host transport over Arduino `Wire`. Use the module library when one is provided. Standalone sketches can also issue the same DDP commands through `Wire`. A host clock setting or an address acknowledgment does not qualify the board or identify the firmware. See Chapter 8 for the host libraries and the firmware revision used for the profile.
+The host identifies the module through its DDP Device ID. An address acknowledgment confirms that a device responded on the bus.
 
-A complete-module supply range, current draw, maximum connector voltage, and ambient operating range remain to be qualified. Verify that all connected GPIO inputs accept the switch high level at `VSYS`.
+All connected GPIO inputs must tolerate the switch high level at VSYS.
